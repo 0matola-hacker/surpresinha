@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="surprise.css">
+</head>
+
+<body>
+
+<canvas id="coracoes"></canvas>
+
+<div class="topo">Surpresa pra pessoa que eu mais amo</div>
+<div class="titulo-principal" id="amor"></div>
+
+<div class="galeria">
+
+  <div class="foto-container" >
+    <h3>os protagonistas</h3>
+    <img src="acamps.jpg" class="foto" onclick="abrirModal('acamps.jpg', 'Quando a gente se destaca de todo mundo.')"> 
+	<img src="aura.jpg" class="foto" onclick="abrirModal('aura.jpg', 'Quando a gente se destaca de todo mundo.')">
+	<img src="conferencia.jpg" class="foto" onclick="abrirModal('conferencia.jpg', 'Quando a gente se destaca de todo mundo.')">
+	<img src="radicais.jpg" class="foto" onclick="abrirModal('radicais.jpg', 'Quando a gente se destaca de todo mundo.')">
+	<img src="costas.jpg" class="foto" onclick="abrirModal('costas.jpg', 'Quando a gente se destaca de todo mundo.')">
+	<img src="elegantes.jpg" class="foto" onclick="abrirModal('elegantes.jpg', 'Quando a gente se destaca de todo mundo.')">
+	<img src="forma.jpg" class="foto" onclick="abrirModal('forma.jpg', 'Quando a gente se destaca de todo mundo.')">
+  </div>
+
+  <div class="foto-container">
+    <h3>Dia Especial</h3>
+    <img src="combinandinhos.jpg" class="foto" onclick="abrirModal('combinandinhos.jpg', 'Quando a gente fica junto')">
+	<img src="dormindo.jpg" class="foto" onclick="abrirModal('dormindo.jpg', 'Quando a gente fica junto')">
+	<img src="belissima.jpg" class="foto" onclick="abrirModal('belissima.jpg', 'Quando a gente fica junto')">
+	<img src="beijin.jpg" class="foto" onclick="abrirModal('beijin.jpg', 'Quando a gente fica junto')">
+	<img src="maior.jpg" class="foto" onclick="abrirModal('beijin.jpg', 'Quando a gente fica junto')">
+	<img src="lingua.jpg" class="foto" onclick="abrirModal('lingua.jpg', 'Quando a gente fica junto')">
+	<img src="loucos.jpg" class="foto" onclick="abrirModal('loucos.jpg', 'Quando a gente fica junto')">
+	<img src="luz.jpg" class="foto" onclick="abrirModal('luz.jpg', 'Quando a gente fica junto')">
+  </div>
+
+  <div class="foto-container">
+    <h3>aleatorias</h3>
+    <img src="blacks.jpg" class="foto" onclick="abrirModal('blacks.jpg', 'Quando a gente fica junto')">
+	<img src="lindos.jpg" class="foto" onclick="abrirModal('lindos.jpg', 'Quando a gente fica junto')">
+	<img src="ombro.jpg" class="foto" onclick="abrirModal('ombro.jpg', 'Quando a gente fica junto')">
+	<img src="bonitos.jpg" class="foto" onclick="abrirModal('bonitos.jpg', 'Quando a gente fica junto')">
+	<img src="mindigo.jpg" class="foto" onclick="abrirModal('mindigo.jpg', 'Quando a gente fica junto')">
+	<img src="sorrisinho.jpg" class="foto" onclick="abrirModal('sorrisinho.jpg', 'Quando a gente fica junto')">
+	<img src="intruso.jpg" class="foto" onclick="abrirModal('intruso.jpg', 'Quando a gente fica junto')">
+	<img src=".jpg" class="foto" onclick="abrirModal('.jpg', 'Quando a gente se destaca de todo mundo.')">
+  </div>
+
+</div>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+<div class="modal" id="modal">
+  <img id="modalImg">
+  <p id="modalTexto"></p>
+  <div class="fechar" onclick="fecharModal()">Clique para fechar</div>
+</div>
+
+<script>
+
+// Modal
+function abrirModal(src, texto){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modalImg").src = src;
+  document.getElementById("modalTexto").innerText = texto;
+  const musica = document.getElementById("musica");
+musica.play().catch(e => console.log("Autoplay bloqueado:", e));
+}
+
+function fecharModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+// Texto digitando
+const texto = "TE AMO MEU BEM";
+let i=0;
+
+function digitar(){
+  if(i < texto.length){
+    document.getElementById("amor").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(digitar,100);
+  }
+}
+
+digitar();
+
+// Corações flutuando
+const canvas = document.getElementById("coracoes");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let coracoes = [];
+
+for(let i=0;i<25;i++){
+  coracoes.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*6+4,
+    speed: Math.random()*1+0.3
+  });
+}
+
+function animar(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="rgba(217,139,139,0.3)";
+  coracoes.forEach(c=>{
+    ctx.beginPath();
+    ctx.arc(c.x,c.y,c.size,0,Math.PI*2);
+    ctx.fill();
+    c.y -= c.speed;
+    if(c.y < 0){
+      c.y = canvas.height;
+      c.x = Math.random()*canvas.width;
+    }
+  });
+  requestAnimationFrame(animar);
+}
+
+animar();
+
+</script>
+
+</body>
+</html>

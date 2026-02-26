@@ -1,0 +1,138 @@
+:root{
+  --vermelho-pastel: #d98b8b;
+  --offwhite: #fdf6f0;
+  --marrom-claro: #c7a17a;
+  --marrom-borda: #b78b5f;
+}
+
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  background: linear-gradient(
+    160deg,
+    #fdf6f0 0%,
+    #e9d2c0 40%,
+    #d98b8b 100%
+  );
+
+  color:#4a2f27;
+}
+
+#coracoes{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.topo{
+  margin-top:40px;
+  font-size:13px;
+  letter-spacing:3px;
+  color:#9a7b63;
+  text-transform:uppercase;
+}
+
+.titulo-principal{
+  font-size:48px;
+  font-weight:800;
+  margin:20px 0 60px 0;
+  letter-spacing:2px;
+  animation: brilhoRGB 2.5s infinite ease-in-out;
+}
+
+@keyframes brilhoRGB{
+  0% { text-shadow: 0 0 8px rgba(255,120,120,0.6); }
+  50% { text-shadow: 0 0 18px rgba(255,140,140,0.9); }
+  100% { text-shadow: 0 0 8px rgba(255,120,120,0.6); }
+}
+.galeria{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:50px;
+  padding:40px 20px 80px 20px;
+  max-width:1000px;
+}
+
+.foto-container{
+  max-width:160px;
+  aspect-ratio: 2 / 3;
+  cursor:pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center
+}
+
+.foto-container h3{
+  font-size:16px;
+  margin-bottom:10px;
+  color: var(--vermelho-pastel);
+}
+
+.foto{
+  width:100%;
+  border-radius:20px;
+  border:3px solid rgba(183,139,95,0.6);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.foto:hover{
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Modal */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.75);
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.modal img{
+  max-width:90%;
+  max-height:70vh;
+  border-radius:20px;
+  border:3px solid var(--marrom-borda);
+  box-shadow: 0 0 25px rgba(183,139,95,0.9);
+}
+
+.modal p{
+  color:white;
+  margin-top:15px;
+  font-size:18px;
+  max-width:600px;
+}
+
+.fechar{
+  margin-top:20px;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+@media(max-width:600px){
+  .titulo-principal{
+    font-size:28px;
+  }
+
+  .foto-container{
+    max-width:80%;
+  }
+}
